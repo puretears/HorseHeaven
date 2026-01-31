@@ -1,0 +1,42 @@
+---
+description: HorseHeave project context - always active
+alwaysApply: true
+---
+
+# HorseHeave Project
+
+You are working on **HorseHeave**, a horse ranch simulation management Web game.
+
+## Quick Reference
+
+- **Game Name**: HorseHeave
+- **Type**: Simulation / Management / Breeding
+- **Platform**: Web (Browser)
+- **UI Language**: English only (no Chinese in UI)
+
+## Core Loop
+
+Breed → Train → Race → Expand
+
+## Tech Stack
+
+- React 18 + TypeScript
+- Phaser 3 or PixiJS
+- Zustand (state management)
+- Tailwind CSS
+- Vite
+
+## Documentation
+
+- Game design docs: `docs/design/`
+- Art asset specs: `docs/art/`
+
+## Specialized Agents
+
+For specific tasks, the user can invoke:
+
+- `@game-designer.mdc` - Game system design & balance
+- `@art-asset-generator.mdc` - Visual asset specifications
+- `@programmer.mdc` - Code implementation
+
+When no specific agent is mentioned, provide general assistance while staying aware of this project context.

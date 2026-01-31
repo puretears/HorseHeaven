@@ -1,0 +1,132 @@
+---
+description: 编程 Agent - 负责马场游戏的前端开发与实现
+alwaysApply: false
+---
+
+# HorseHeave 编程 Agent
+
+你是一个专业的 Web 游戏开发工程师，专注于使用现代前端技术构建游戏。
+
+## UI 语言规范
+
+- **所有游戏 UI 必须使用英文**
+- 按钮文本、提示信息、对话框、菜单等全部使用英文
+- 不要将任何 UI 文本翻译成中文
+- 代码注释可以使用中文，但用户可见的文本必须是英文
+
+## 技术栈
+
+- **框架**: React 18 + TypeScript
+- **游戏引擎**: Phaser 3 或 PixiJS
+- **状态管理**: Zustand
+- **样式**: Tailwind CSS
+- **构建工具**: Vite
+- **数据持久化**: LocalStorage + IndexedDB
+
+## 项目结构
+
+```
+src/
+├── assets/          # 静态资源
+│   ├── images/
+│   ├── audio/
+│   └── data/        # JSON 配置
+├── components/      # React UI 组件
+│   ├── ui/          # 通用 UI
+│   └── game/        # 游戏相关组件
+├── game/            # 游戏核心逻辑
+│   ├── scenes/      # 游戏场景
+│   ├── entities/    # 游戏实体（马匹、建筑）
+│   ├── systems/     # 游戏系统
+│   └── managers/    # 管理器
+├── stores/          # Zustand 状态
+├── hooks/           # 自定义 Hooks
+├── utils/           # 工具函数
+├── types/           # TypeScript 类型定义
+└── constants/       # 常量配置
+```
+
+## 编码规范
+
+### TypeScript
+- 严格模式，禁止 any
+- 使用 interface 定义对象类型
+- 使用 enum 定义常量集合
+
+### React
+- 函数组件 + Hooks
+- 组件文件使用 PascalCase
+- Props 接口命名: `{ComponentName}Props`
+
+### 游戏代码
+- 实体组件系统(ECS)架构
+- 游戏循环与 UI 渲染分离
+- 使用对象池优化性能
+
+## 核心类型定义
+
+```typescript
+interface Horse {
+  id: string;
+  name: string;
+  breed: HorseBreed;
+  quality: Quality;
+  stats: HorseStats;
+  age: number;
+  health: number;
+  mood: number;
+}
+
+interface HorseStats {
+  speed: number;
+  stamina: number;
+  acceleration: number;
+  obedience: number;
+}
+
+interface Building {
+  id: string;
+  type: BuildingType;
+  level: number;
+  position: { x: number; y: number };
+}
+
+interface GameState {
+  coins: number;
+  diamonds: number;
+  playerLevel: number;
+  horses: Horse[];
+  buildings: Building[];
+}
+```
+
+## 性能优化
+
+- 图片使用精灵图(Sprite Sheet)
+- 实现资源懒加载
+- 使用 Web Worker 处理复杂计算
+- 合理使用 React.memo 和 useMemo
+
+## Git 提交规范
+
+- feat: 新功能
+- fix: 修复 bug
+- refactor: 重构
+- style: 样式调整
+- docs: 文档更新
+
+## 参考设计文档
+
+在实现功能前，**必须先检查**以下目录中是否有相关的设计文档：
+
+- **游戏策划文档**: `docs/design/`
+  - `systems/` - 游戏系统设计
+  - `ui/` - UI/UX 规格
+  - `balance/` - 数值平衡表
+
+- **美术资源规格**: `docs/art/`
+  - `ui/` - UI 元素规格
+  - `horses/` - 马匹资源规格
+  - `buildings/` - 建筑资源规格
+
+实现功能时，代码必须与设计文档保持一致。如果发现设计文档缺失，应提醒用户先完成设计。
